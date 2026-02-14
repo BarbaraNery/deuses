@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Apresentação: Os 12 Deuses Gregos</title>
+<style>
+  body,html {
+    margin:0; padding:0; height:100%;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle at top, #1e1e1e, #000);
+    color: #ffd700;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 30px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    text-align: center;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
+  h1, h2 {
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  }
+  h1 { font-size: 4rem; }
+  h2 { font-size: 3rem; }
+  p {
+    max-width: 800px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.6);
+  }
+  .curiosidade {
+    font-style: italic;
+    color: #ffe066;
+    margin-top: 10px;
+    max-width: 700px;
+  }
+  .deus-img {
+    max-width: 350px;
+    max-height: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+    margin: 20px 0;
+    object-fit: contain;
+    background: #222;
+  }
+  .controls {
+    position: fixed;
+    bottom: 25px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+  }
+  button {
+    background: linear-gradient(45deg, #ffd700, #ffae00);
+    border: none;
+    padding: 12px 25px;
+    margin: 0 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+    transition: transform 0.3s ease;
+    color: #3a3a3a;
+  }
+  button:hover {
+    transform: scale(1.1);
+    color: #000;
+  }
+  #progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ffd700, #ffae00);
+    width: 0%;
+    transition: width 0.5s ease;
+    z-index: 10;
+  }
+  canvas { position: fixed; top:0; left:0; z-index:0; }
+  #intro {
+    position: fixed; inset:0;
+    background: #000;
+    color: #ffd700;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 15;
+    cursor: pointer;
+  }
+  #intro h1 { font-size: 5rem; margin-bottom:15px; text-shadow:0 0 20px gold;}
+  #intro p { font-size:1.5rem; font-style:italic; opacity:0.9;}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1>🏛️ Os 12 Deuses Gregos</h1>
+  <p>Clique para começar a jornada pelo Olimpo</p>
+</div>
+
+<canvas id="bg"></canvas>
+
+<!-- Slide Monte Olimpo -->
+<div class="slide active" id="slide-0">
+  <h1>🏔️ O Monte Olimpo</h1>
+  <img class="deus-img" alt="Monte Olimpo" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Mount_Olympus.jpg" />
+  <p>O Monte Olimpo é a morada sagrada dos deuses olímpicos.</p>
+  <p class="curiosidade">Curiosidade: É o ponto mais alto da Grécia, 2.917 metros de altitude.</p>
+</div>
+
+<!-- Zeus -->
+<div class="slide" id="slide-1">
+  <h2>⚡ Zeus</h2>
+  <img class="deus-img" alt="Zeus" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Zeus_Otricoli_Pio-Clementino_Inv277_n2.jpg" />
+  <p>Rei dos deuses, deus do céu e trovão.</p>
+  <p class="curiosidade">Curiosidade: Tinha muitos filhos e esposas, sendo Hera a principal.</p>
+</div>
+
+<!-- Poseidon -->
+<div class="slide" id="slide-2">
+  <h2>🌊 Poseidon</h2>
+  <img class="deus-img" alt="Poseidon" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Poseidon_sculpture_Pio-Clementino_Inv571_n2.jpg" />
+  <p>Deus dos mares, cavalos e terremotos.</p>
+  <p class="curiosidade">Curiosidade: Os terremotos eram atribuídos ao seu tridente.</p>
+</div>
+
+<!-- Atena -->
+<div class="slide" id="slide-3">
+  <h2>🦉 Atena</h2>
+  <img class="deus-img" alt="Atena" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Athena_Velletri_Altemps_Inv8575.jpg" />
+  <p>Deusa da sabedoria, guerra estratégica e artes.</p>
+  <p class="curiosidade">Curiosidade: Nasceu armada da cabeça de Zeus.</p>
+</div>
+
+<!-- Afrodite -->
+<div class="slide" id="slide-4">
+  <h2>❤️ Afrodite</h2>
+  <img class="deus-img" alt="Afrodite" src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Aphrodite_Cnidian_Museum_of_Cycladic_Art_Inv1757.jpg" />
+  <p>Deusa do amor e da beleza.</p>
+  <p class="curiosidade">Curiosidade: Participou do julgamento de Paris que causou a Guerra de Troia.</p>
+</div>
+
+<!-- Hades -->
+<div class="slide" id="slide-5">
+  <h2>🔥 Hades</h2>
+  <img class="deus-img" alt="Hades" src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Hades_Statue_Louvre_Ma435_n2.jpg" />
+  <p>Deus do submundo e dos mortos.</p>
+  <p class="curiosidade">Curiosidade: Era severo, mas justo, não maligno.</p>
+</div>
+
+<!-- Ares -->
+<div class="slide" id="slide-6">
+  <h2>🛡️ Ares</h2>
+  <img class="deus-img" alt="Ares" src="https://upload.wikimedia.org/wikipedia/commons/3/30/Ares_Borghese_Inv8572.jpg" />
+  <p>Deus da guerra e conflito.</p>
+  <p class="curiosidade">Curiosidade: Representa caos e violência, ao contrário de Atena.</p>
+</div>
+
+<!-- Hefesto -->
+<div class="slide" id="slide-7">
+  <h2>🛠️ Hefesto</h2>
+  <img class="deus-img" alt="Hefesto" src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Vulcan_Munich_Staatliche_Antikensammlungen_Alte_Pinakothek_Inv2115.jpg" />
+  <p>Deus do fogo, da forja e metalurgia.</p>
+  <p class="curiosidade">Curiosidade: Criava armas divinas e era casado com Afrodite.</p>
+</div>
+
+<!-- Deméter -->
+<div class="slide" id="slide-8">
+  <h2>🌾 Deméter</h2>
+  <img class="deus-img" alt="Deméter" src="https://upload.wikimedia.org/wikipedia/commons/4/43/Demeter_CdM_Paris_406.jpg" />
+  <p>Deusa da agricultura e fertilidade.</p>
+  <p class="curiosidade">Curiosidade: O rapto de Perséfone explica as estações do ano.</p>
+</div>
+
+<!-- Hermes -->
+<div class="slide" id="slide-9">
+  <h2>🎭 Hermes</h2>
+  <img class="deus-img" alt="Hermes" src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Hermes_Praxiteles_Louvre_Ma28_n2.jpg" />
+  <p>Mensageiro dos deuses, deus do comércio e viajantes.</p>
+  <p class="curiosidade">Curiosidade: Possuía sandálias aladas para viajar rápido.</p>
+</div>
+
+<!-- Apolo -->
+<div class="slide" id="slide-10">
+  <h2>🌞 Apolo</h2>
+  <img class="deus-img" alt="Apolo" src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Apollon_Sauroktonos_Louvre_Ma530_n2.jpg" />
+  <p>Deus do sol, música, poesia e profecia.</p>
+  <p class="curiosidade">Curiosidade: Associado ao Oráculo de Delfos.</p>
+</div>
+
+<!-- Ártemis -->
+<div class="slide" id="slide-11">
+  <h2>🌙 Ártemis</h2>
+  <img class="deus-img" alt="Ártemis" src="https://upload.wikimedia.org/wikipedia/commons/5/59/Artemis_British_Museum_1832.jpg" />
+  <p>Deusa da caça, natureza selvagem e lua.</p>
+  <p class="curiosidade">Curiosidade: Protetora das jovens e da virgindade.</p>
+</div>
+
+<div class="controls">
+  <button onclick="prev()">⬅</button>
+  <button onclick="home()">🏠 Início</button>
+  <button onclick="auto()">Auto</button>
+  <button onclick="next()">➡</button>
+</div>
+
+<div id="progress"></div>
+
+<script>
+const intro = document.getElementById("intro");
+const slides = document.querySelectorAll(".slide");
+const progress = document.getElementById("progress");
+let current = 0, autoMode = false, interval;
+
+intro.addEventListener("click", () => {
+  intro.style.display = "none";
+  slides[0].classList.add("active");
+  updateProgress();
+});
+
+function updateProgress() {
+  progress.style.width = ((current + 1) / slides.length) * 100 + "%";
+}
+
+function showSlide(i) {
+  slides[current].classList.remove("active");
+  current = (i + slides.length) % slides.length;
+  slides[current].classList.add("active");
+  updateProgress();
+}
+function next() { showSlide(current + 1); }
+function prev() { showSlide(current - 1); }
+function home() { showSlide(0); }
+function auto() {
+  autoMode = !autoMode;
+  if(autoMode) interval = setInterval(next,6000);
+  else clearInterval(interval);
+}
+document.addEventListener("keydown", e => {
+  if(e.key==="ArrowRight") next();
+  if(e.key==="ArrowLeft") prev();
+});
+
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<80;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3,s:Math.random()*1+0.2});}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="gold";particles.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=p.s;if(p.y>canvas.height)p.y=0;});requestAnimationFrame(animate);}
+animate();
+window.addEventListener("resize",()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+</script>
+
+</body>
+</html>
